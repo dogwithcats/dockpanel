@@ -142,119 +142,120 @@ export function ContainerDetail() {
         ]}
       />
       <div className="content flush">
-        <div className="detail-head">
-          <div className={`icon ${tone}`}>
-            <Box size={21} />
-          </div>
-          <div className="grow">
-            <h1>
-              <span className="truncate">{name}</span>
-              {summary && <StateBadge c={summary} health={info?.State.Health?.Status} />}
-              {isProtected && (
-                <span className="tag warn">
-                  <Shield size={12} /> 受保护
-                </span>
-              )}
-            </h1>
-            <div className="meta">
-              {host && (multi || host.type !== 'local') && (
-                <span>
-                  <span className="host-dot" style={{ background: hostDotColor(host), width: 7, height: 7 }} />
-                  {host.name}
-                </span>
-              )}
-              <span
-                className="mono"
-                style={{ cursor: 'pointer' }}
-                title="点击复制完整 ID"
-                onClick={async () => {
-                  await copyText(info?.Id || id);
-                  toast('success', '已复制容器 ID');
-                }}
-              >
-                <Hash size={13} />
-                {shortId(info?.Id || id)}
-                <Copy size={11} />
-              </span>
-              {info && (
-                <span className="mono">
-                  <Layers size={13} />
-                  {info.Config.Image}
-                </span>
-              )}
-              {info && (
-                <span>
-                  <Clock size={13} />
-                  {info.State.Running
-                    ? `已运行 ${formatDuration(info.State.StartedAt)}`
-                    : info.State.FinishedAt && !info.State.FinishedAt.startsWith('0001')
-                      ? `停止于 ${timeAgo(info.State.FinishedAt)}`
-                      : `创建于 ${timeAgo(info.Created)}`}
-                </span>
-              )}
-              {info && info.RestartCount > 0 && (
-                <span style={{ color: 'var(--yellow)' }}>
-                  <RotateCw size={13} />
-                  已重启 {info.RestartCount} 次
-                </span>
-              )}
-              {info?.State.OOMKilled && (
-                <span style={{ color: 'var(--red)' }}>
-                  <AlertTriangle size={13} /> 曾因内存不足被杀死 (OOM)
-                </span>
-              )}
+        <div className="detail-banner">
+          <div className="detail-head">
+            <div className={`icon ${tone}`}>
+              <Box size={21} />
             </div>
-          </div>
-          {canMutate && info && (
-            <div className="row">
-              {running || paused ? (
-                <button className="btn" disabled={isBusy || isProtected} onClick={() => act('stop')}>
-                  <Square size={14} /> 停止
-                </button>
-              ) : (
-                <button className="btn primary" disabled={isBusy} onClick={() => act('start')}>
-                  <Play size={14} /> 启动
-                </button>
-              )}
-              <button className="btn" disabled={isBusy || isProtected} onClick={() => act('restart')}>
-                <RotateCw size={14} className={summary && busy[busyKey(summary)] === 'restart' ? 'spin' : ''} /> 重启
-              </button>
-              <MenuButton
-                title="更多操作"
-                trigger={<MoreHorizontal size={16} />}
-                items={[
-                  paused
-                    ? { label: '恢复运行', icon: <Play size={15} />, onClick: () => act('unpause') }
-                    : { label: '暂停', icon: <Pause size={15} />, disabled: !running || isProtected, onClick: () => act('pause') },
-                  {
-                    label: '强制终止 (kill)',
-                    icon: <Skull size={15} />,
-                    disabled: !(running || paused) || isProtected,
-                    onClick: () => act('kill'),
-                  },
-                  { label: '', divider: true },
-                  { label: '删除容器', icon: <Trash2 size={15} />, danger: true, disabled: isProtected, onClick: () => act('remove') },
-                ]}
-              />
+            <div className="grow">
+              <h1>
+                <span className="truncate">{name}</span>
+                {summary && <StateBadge c={summary} health={info?.State.Health?.Status} />}
+                {isProtected && (
+                  <span className="tag warn">
+                    <Shield size={12} /> 受保护
+                  </span>
+                )}
+              </h1>
+              <div className="meta">
+                {host && (multi || host.type !== 'local') && (
+                  <span>
+                    <span className="host-dot" style={{ background: hostDotColor(host), width: 7, height: 7 }} />
+                    {host.name}
+                  </span>
+                )}
+                <span
+                  className="mono copy-id"
+                  title="点击复制完整 ID"
+                  onClick={async () => {
+                    await copyText(info?.Id || id);
+                    toast('success', '已复制容器 ID');
+                  }}
+                >
+                  <Hash size={13} />
+                  {shortId(info?.Id || id)}
+                  <Copy size={11} />
+                </span>
+                {info && (
+                  <span className="mono">
+                    <Layers size={13} />
+                    {info.Config.Image}
+                  </span>
+                )}
+                {info && (
+                  <span>
+                    <Clock size={13} />
+                    {info.State.Running
+                      ? `已运行 ${formatDuration(info.State.StartedAt)}`
+                      : info.State.FinishedAt && !info.State.FinishedAt.startsWith('0001')
+                        ? `停止于 ${timeAgo(info.State.FinishedAt)}`
+                        : `创建于 ${timeAgo(info.Created)}`}
+                  </span>
+                )}
+                {info && info.RestartCount > 0 && (
+                  <span style={{ color: 'var(--yellow)' }}>
+                    <RotateCw size={13} />
+                    已重启 {info.RestartCount} 次
+                  </span>
+                )}
+                {info?.State.OOMKilled && (
+                  <span style={{ color: 'var(--red)' }}>
+                    <AlertTriangle size={13} /> 曾因内存不足被杀死 (OOM)
+                  </span>
+                )}
+              </div>
             </div>
-          )}
-        </div>
+            {canMutate && info && (
+              <div className="row">
+                {running || paused ? (
+                  <button className="btn" disabled={isBusy || isProtected} onClick={() => act('stop')}>
+                    <Square size={14} /> 停止
+                  </button>
+                ) : (
+                  <button className="btn primary" disabled={isBusy} onClick={() => act('start')}>
+                    <Play size={14} /> 启动
+                  </button>
+                )}
+                <button className="btn" disabled={isBusy || isProtected} onClick={() => act('restart')}>
+                  <RotateCw size={14} className={summary && busy[busyKey(summary)] === 'restart' ? 'spin' : ''} /> 重启
+                </button>
+                <MenuButton
+                  title="更多操作"
+                  trigger={<MoreHorizontal size={16} />}
+                  items={[
+                    paused
+                      ? { label: '恢复运行', icon: <Play size={15} />, onClick: () => act('unpause') }
+                      : { label: '暂停', icon: <Pause size={15} />, disabled: !running || isProtected, onClick: () => act('pause') },
+                    {
+                      label: '强制终止 (kill)',
+                      icon: <Skull size={15} />,
+                      disabled: !(running || paused) || isProtected,
+                      onClick: () => act('kill'),
+                    },
+                    { label: '', divider: true },
+                    { label: '删除容器', icon: <Trash2 size={15} />, danger: true, disabled: isProtected, onClick: () => act('remove') },
+                  ]}
+                />
+              </div>
+            )}
+          </div>
 
-        <nav className="tabs">
-          {tabs
-            .filter((t) => !t.hidden)
-            .map((t) => (
-              <Link
-                key={t.key}
-                to={`${base}${t.key === 'overview' ? '' : `/${t.key}`}`}
-                className={current === t.key ? 'active' : ''}
-                replace
-              >
-                {t.icon}
-                {t.label}
-              </Link>
-            ))}
-        </nav>
+          <nav className="tabs">
+            {tabs
+              .filter((t) => !t.hidden)
+              .map((t) => (
+                <Link
+                  key={t.key}
+                  to={`${base}${t.key === 'overview' ? '' : `/${t.key}`}`}
+                  className={current === t.key ? 'active' : ''}
+                  replace
+                >
+                  {t.icon}
+                  {t.label}
+                </Link>
+              ))}
+          </nav>
+        </div>
 
         <section className="tab-panel" hidden={current !== 'overview'}>
           <div className="tab-scroll">{info && <Overview hostId={hostId} info={info} active={current === 'overview'} />}</div>

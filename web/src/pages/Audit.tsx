@@ -75,7 +75,7 @@ export function Audit() {
         </div>
         <div className="card">
           <div className="toolbar">
-            <div className="input-icon" style={{ width: 300 }}>
+            <div className="input-icon search-box">
               <Search size={15} />
               <input className="input" placeholder="搜索用户、容器、操作、IP…" value={q} onChange={(e) => setQ(e.target.value)} />
             </div>

@@ -223,7 +223,7 @@ export function Containers() {
 
         <div className="card">
           <div className="toolbar">
-            <div className="input-icon" style={{ width: 280 }}>
+            <div className="input-icon search-box">
               <Search size={15} />
               <input
                 className="input"

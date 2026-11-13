@@ -88,9 +88,10 @@ export function Layout() {
               key={h.id}
               to={`/containers?host=${h.id}`}
               className={activeHost === h.id ? 'active' : ''}
-              title={h.status.state === 'offline' ? h.status.error : h.address}
+              title={h.status.state === 'offline' ? `${h.name} · ${h.status.error}` : `${h.name} (${h.address})`}
             >
               <span className="host-dot" style={{ background: hostDotColor(h) }} />
+              <span className="host-abbr">{h.name.slice(0, 2)}</span>
               <span className="truncate">{h.name}</span>
               <span className="count">
                 {h.status.state === 'online' ? `${h.status.info?.running ?? 0}/${h.status.info?.containers ?? 0}` : h.status.state === 'offline' ? '离线' : ''}

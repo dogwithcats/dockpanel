@@ -210,7 +210,7 @@ export function Dashboard() {
                   管理 <ChevronRight size={14} />
                 </Link>
               </div>
-              <div style={{ padding: '6px 8px' }}>
+              <div className="nav-list">
                 {hosts?.length === 0 && (
                   <div className="empty" style={{ padding: '20px 10px' }}>
                     <Link to="/hosts" className="btn primary sm">
@@ -224,8 +224,8 @@ export function Dashboard() {
                     <Link
                       key={h.id}
                       to={`/containers?host=${h.id}`}
-                      className="row"
-                      style={{ padding: '9px 8px', borderRadius: 6, color: 'var(--text)', alignItems: 'flex-start' }}
+                      className="list-row"
+                      style={{ alignItems: 'flex-start' }}
                     >
                       <span className="host-dot" style={{ background: hostDotColor(h), marginTop: 6 }} />
                       <span className="grow" style={{ minWidth: 0 }}>
@@ -244,6 +244,7 @@ export function Dashboard() {
                             : h.status.error || '检测中…'}
                         </span>
                       </span>
+                      <ChevronRight size={14} className="chevron" style={{ marginTop: 3 }} />
                     </Link>
                   );
                 })}
@@ -261,13 +262,12 @@ export function Dashboard() {
                   未检测到 docker compose 项目
                 </div>
               ) : (
-                <div style={{ padding: '6px 8px' }}>
+                <div className="nav-list">
                   {projects.map((p) => (
                     <Link
                       key={`${p.host}/${p.name}`}
                       to={`/containers?host=${p.host}&project=${encodeURIComponent(p.name)}`}
-                      className="row"
-                      style={{ padding: '8px 8px', borderRadius: 6, color: 'var(--text)' }}
+                      className="list-row"
                     >
                       <span
                         className="status-dot"
@@ -282,7 +282,7 @@ export function Dashboard() {
                       <span className="dim mono">
                         {p.running}/{p.total}
                       </span>
-                      <ChevronRight size={14} className="dim" />
+                      <ChevronRight size={14} className="chevron" />
                     </Link>
                   ))}
                 </div>
