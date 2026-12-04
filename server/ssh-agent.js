@@ -155,6 +155,17 @@ export class SshDockerAgent extends http.Agent {
   }
 
   /** Run a one-off command over SSH (used to diagnose connection problems). */
+  async commandStream(cmd) {
+    const { entry, client } = await this.#acquire();
+    return new Promise((resolve, reject) => {
+      client.exec(cmd, (err, stream) => {
+        if (err) { entry.channels--; reject(err); return; }
+        stream.once('close', () => { entry.channels--; entry.lastUsed = Date.now(); });
+        resolve(stream);
+      });
+    });
+  }
+
   async exec(cmd, timeoutMs = 10_000) {
     const { entry, client } = await this.#acquire();
     try {

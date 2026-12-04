@@ -1,4 +1,4 @@
-import { Boxes, Container, LayoutDashboard, LogOut, Moon, ScrollText, Server, Sun } from 'lucide-react';
+import { Boxes, Container, LayoutDashboard, LogOut, Moon, ScrollText, Server, Sun, ArrowUpCircle } from 'lucide-react';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
@@ -75,6 +75,7 @@ export function Layout() {
             )}
           </NavLink>
 
+          <NavLink to="/updates"><ArrowUpCircle size={16} /><span>应用更新</span></NavLink>
           <div className="nav-section row" style={{ paddingRight: 6 }}>
             <span className="grow">服务器</span>
             {hosts && (

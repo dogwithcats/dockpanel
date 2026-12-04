@@ -1,0 +1,11 @@
+# Build against the upstream runtime already available on the delivery server.
+# Frontend dist is built and checked with npm ci && npm run build on the build machine.
+FROM digit-force-docker.pkg.coding.net/nexus/docker-hosted/dockpanel@sha256:bc482a5435872a8e42f79d6d11c053f839f8276a5e09f54c50d9a22f03060a9a
+WORKDIR /app
+COPY server ./server
+COPY dist ./dist
+COPY package.json package-lock.json ./
+COPY deploy ./deploy
+COPY UPSTREAM.md ./
+ENV NODE_ENV=production PORT=8080 DATA_DIR=/data
+CMD ["node", "server/index.js"]

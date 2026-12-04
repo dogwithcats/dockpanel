@@ -12,6 +12,7 @@ import { Containers } from './pages/Containers';
 import { Dashboard } from './pages/Dashboard';
 import { Hosts } from './pages/Hosts';
 import { Login } from './pages/Login';
+import { Updates } from './pages/Updates';
 
 /** Remount the detail page per container so log/terminal sessions never leak between containers. */
 function KeyedDetail() {
@@ -63,6 +64,7 @@ export function App() {
                 <Route index element={<Dashboard />} />
                 <Route path="containers" element={<Containers />} />
                 <Route path="hosts" element={<Hosts />} />
+                <Route path="updates" element={<Updates />} />
                 <Route path="hosts/:hostId/containers/:id/:tab?" element={<KeyedDetail />} />
                 <Route path="audit" element={<Audit />} />
                 <Route path="*" element={<Navigate to="/" replace />} />

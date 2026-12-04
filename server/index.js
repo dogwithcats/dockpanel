@@ -10,6 +10,7 @@ import { fileErrorHandler, filesRouter } from './files-routes.js';
 import { hosts, withTimeout } from './hosts.js';
 import { stripBase } from './paths.js';
 import { attachWebSockets } from './ws.js';
+import { updatesRouter } from './updates.js';
 
 hosts.init();
 
@@ -69,6 +70,7 @@ app.get('/api/auth/me', (req, res) => {
 });
 
 app.use('/api', requireAuth);
+app.use('/api/updates', updatesRouter);
 
 function blockMutations(_req, res, next) {
   if (config.readOnly) return res.status(403).json({ error: '当前为只读模式' });
